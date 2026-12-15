@@ -4,9 +4,7 @@
     document.querySelectorAll('.site-nav .nav-links').forEach(function(nav){
       var aboutDropdown=Array.prototype.find.call(nav.querySelectorAll('.dropdown'),function(item){var first=item.querySelector('a');return first && /about\.html(?:$|[?#])/.test(first.getAttribute('href')||'');});
       if(aboutDropdown){var menu=aboutDropdown.querySelector('.dropdown-menu');if(menu){var hasConnie=Array.prototype.some.call(menu.querySelectorAll('a'),function(a){return /connie\.html(?:$|[?#])/.test(a.getAttribute('href')||'') || (a.textContent||'').trim().toLowerCase()==='connie';});if(!hasConnie){var cli=document.createElement('li');cli.className='nav-connie';cli.innerHTML='<a href="/connie.html">Connie</a>';var kiera=Array.prototype.find.call(menu.children,function(item){var a=item.querySelector&&item.querySelector('a');return a && /kiera\.html(?:$|[?#])/.test(a.getAttribute('href')||'');});if(kiera && kiera.nextSibling){menu.insertBefore(cli,kiera.nextSibling);}else{menu.appendChild(cli);}}}}
-      var joinLink=Array.prototype.find.call(nav.querySelectorAll('a'),function(a){return /join-our-team\.html(?:$|[?#])/.test(a.getAttribute('href')||'');});
-      if(joinLink){joinLink.textContent='Join Us';joinLink.style.display='inline-block';if(joinLink.parentElement){joinLink.parentElement.style.display='list-item';}}
-      else{var li=document.createElement('li');li.className='nav-join-us';li.style.display='list-item';li.innerHTML='<a href="/join-our-team.html" style="display:inline-block">Join Us</a>';var consult=Array.prototype.find.call(nav.children,function(item){var a=item.querySelector&&item.querySelector('a');return a && /contact\.html(?:$|[?#])/.test(a.getAttribute('href')||'');});nav.insertBefore(li,consult||null);}
+      nav.querySelectorAll('a[href*="join-our-team.html"]').forEach(function(link){var item=link.closest('li');if(item)item.remove();else link.remove();});
     });
   }
   function renderConniePageUpdates(){
@@ -18,7 +16,7 @@
   function initialUpdates(){normalizeSiteNavigation();renderConniePageUpdates();}
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initialUpdates);}else{initialUpdates();}
   var core=document.createElement('script');
-  core.src='/js/main-core.js?v=20261009-mridula-fix2';
+  core.src='/js/main-core.js?v=20261215-recruitment-hidden';
   core.onload=function(){
     var photos=document.createElement('script');photos.src='/js/nicole-photo-overrides-fixed.js?v=20260925-facecrop-3';document.head.appendChild(photos);
     normalizeSiteNavigation();

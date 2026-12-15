@@ -42,7 +42,6 @@ NAV = '''<nav class="site-nav" aria-label="Primary navigation">
         <li><a href="/tools.html">Free Tools</a></li>
         <li><a href="/blog.html">Blog</a></li>
       </ul></li>
-      <li><a href="/join-our-team.html">Join Us</a></li>
       <li><a href="/contact.html" style="background:#b0bda3;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600">Schedule Consult</a></li>
     </ul>
   </div>
