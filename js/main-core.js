@@ -76,9 +76,7 @@ function normalizeNavigation(nav) {
       clinicianMenu.appendChild(mridulaItem);
     }
   }
-  var existingJoin = Array.from(navLinks.querySelectorAll(':scope > li > a')).find(function(link) { return /^(Join Our Team|Join Us)$/i.test(link.textContent.trim()); });
-  if (existingJoin) { existingJoin.textContent = 'Join Us'; existingJoin.href = prefix + 'join-our-team.html'; }
-  else { var consult = Array.from(navLinks.querySelectorAll(':scope > li > a')).find(function(link) { return /Schedule Consult/i.test(link.textContent); }); var item = document.createElement('li'); var join = document.createElement('a'); join.href = prefix + 'join-our-team.html'; join.textContent = 'Join Us'; item.appendChild(join); if (consult && consult.parentElement) navLinks.insertBefore(item, consult.parentElement); else navLinks.appendChild(item); }
+  navLinks.querySelectorAll('a[href*="join-our-team.html"]').forEach(function(link) { var item = link.closest('li'); if (item) item.remove(); else link.remove(); });
   var hamburger = nav.querySelector('.mobile-menu-btn');
   if (!hamburger) { hamburger = document.createElement('button'); hamburger.className = 'mobile-menu-btn'; hamburger.type = 'button'; hamburger.setAttribute('aria-label', 'Open menu'); hamburger.textContent = '☰'; nav.querySelector('.container').insertBefore(hamburger, navLinks); }
   hamburger.onclick = function(e) { e.preventDefault(); e.stopPropagation(); navLinks.classList.toggle('mobile-open'); hamburger.setAttribute('aria-expanded', navLinks.classList.contains('mobile-open') ? 'true' : 'false'); };

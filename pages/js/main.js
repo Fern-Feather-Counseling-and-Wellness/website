@@ -29,18 +29,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     }
 
-    var hasJoin = Array.prototype.some.call(nav.querySelectorAll('a'), function(a) {
-      return /join-our-team\.html(?:$|[?#])/.test(a.getAttribute('href') || '') || (a.textContent || '').trim().toLowerCase() === 'join us';
-    });
-    if (!hasJoin) {
-      var join = document.createElement('li');
-      join.innerHTML = '<a href="/join-our-team.html">Join Us</a>';
-      var consult = Array.prototype.find.call(nav.children, function(item) {
-        var a = item.querySelector && item.querySelector('a');
-        return a && /contact\.html(?:$|[?#])/.test(a.getAttribute('href') || '');
-      });
-      nav.insertBefore(join, consult || null);
-    }
+    nav.querySelectorAll('a[href*="join-our-team.html"]').forEach(function(link) { var item = link.closest('li'); if (item) item.remove(); else link.remove(); });
   });
 });
 
