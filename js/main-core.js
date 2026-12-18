@@ -19,6 +19,7 @@ function buildServiceLinks(prefix) {
     { href: prefix + 'services/ocd-therapy/', label: 'OCD Therapy' },
     { href: prefix + 'services/trauma-therapy/', label: 'Trauma Therapy' },
     { href: prefix + 'services/couples-therapy/', label: 'Couples Therapy' },
+    { href: prefix + 'services/neurodivergent-counseling/', label: 'Neurodivergent Therapy' },
     { href: prefix + 'services/group-therapy/', label: 'Group Therapy' }
   ];
 }
@@ -56,24 +57,14 @@ function normalizeNavigation(nav) {
   if (aboutToggle && aboutToggle.parentElement) {
     var aboutMenu = aboutToggle.parentElement.querySelector('.dropdown-menu');
     if (aboutMenu) {
-      var lydiaLink = Array.from(aboutMenu.querySelectorAll('a')).find(function(link) { return link.textContent.trim() === 'Lydia'; });
-      if (!lydiaLink) {
-        var kieraLink = Array.from(aboutMenu.querySelectorAll('a')).find(function(link) { return link.textContent.trim() === 'Kiera'; });
-        var lydiaItem = document.createElement('li'); var lydia = document.createElement('a'); lydia.href = prefix + 'lydia.html'; lydia.textContent = 'Lydia'; lydiaItem.appendChild(lydia);
-        if (kieraLink && kieraLink.parentElement) kieraLink.parentElement.insertAdjacentElement('afterend', lydiaItem); else aboutMenu.appendChild(lydiaItem);
-      } else lydiaLink.href = prefix + 'lydia.html';
-    }
-  }
-  // Keep the About clinician list consistent even when the page's static menu is older.
-  if (aboutToggle && aboutToggle.parentElement) {
-    var clinicianMenu = aboutToggle.parentElement.querySelector('.dropdown-menu');
-    if (clinicianMenu && !Array.from(clinicianMenu.querySelectorAll('a')).some(function(a) { return (a.getAttribute('href') || '').split('?')[0].split('#')[0].endsWith('/mridula.html') || (a.textContent || '').trim() === 'Mridula'; })) {
-      var mridulaItem = document.createElement('li');
-      var mridulaLink = document.createElement('a');
-      mridulaLink.href = prefix + 'mridula.html';
-      mridulaLink.textContent = 'Mridula';
-      mridulaItem.appendChild(mridulaLink);
-      clinicianMenu.appendChild(mridulaItem);
+      var links = [
+        { href: 'about.html', label: 'About the Practice' },
+        { href: 'meet-your-counselors.html', label: 'Meet Your Counselors' },
+        { href: 'meet-your-admin-team.html', label: 'Meet Your Admin Team' },
+        { href: 'our-place.html', label: 'Our Place' }
+      ];
+      aboutMenu.innerHTML = '';
+      links.forEach(function(item) { var row = document.createElement('li'); var link = document.createElement('a'); link.href = '/' + item.href; link.textContent = item.label; row.appendChild(link); aboutMenu.appendChild(row); });
     }
   }
   navLinks.querySelectorAll('a[href*="join-our-team.html"]').forEach(function(link) { var item = link.closest('li'); if (item) item.remove(); else link.remove(); });
