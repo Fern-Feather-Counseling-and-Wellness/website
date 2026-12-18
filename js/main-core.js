@@ -20,6 +20,7 @@ function buildServiceLinks(prefix) {
     { href: prefix + 'services/trauma-therapy/', label: 'Trauma Therapy' },
     { href: prefix + 'services/couples-therapy/', label: 'Couples Therapy' },
     { href: prefix + 'services/neurodivergent-counseling/', label: 'Neurodivergent Therapy' },
+    { href: prefix + 'services/art-therapy/', label: 'Art Therapy' },
     { href: prefix + 'services/group-therapy/', label: 'Group Therapy' }
   ];
 }
