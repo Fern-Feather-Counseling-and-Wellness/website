@@ -3,7 +3,7 @@
   function normalizeSiteNavigation(){
     document.querySelectorAll('.site-nav .nav-links').forEach(function(nav){
       var aboutDropdown=Array.prototype.find.call(nav.querySelectorAll('.dropdown'),function(item){var first=item.querySelector('a');return first && /about\.html(?:$|[?#])/.test(first.getAttribute('href')||'');});
-      if(aboutDropdown){var menu=aboutDropdown.querySelector('.dropdown-menu');if(menu){var hasConnie=Array.prototype.some.call(menu.querySelectorAll('a'),function(a){return /connie\.html(?:$|[?#])/.test(a.getAttribute('href')||'') || (a.textContent||'').trim().toLowerCase()==='connie';});if(!hasConnie){var cli=document.createElement('li');cli.className='nav-connie';cli.innerHTML='<a href="/connie.html">Connie</a>';var kiera=Array.prototype.find.call(menu.children,function(item){var a=item.querySelector&&item.querySelector('a');return a && /kiera\.html(?:$|[?#])/.test(a.getAttribute('href')||'');});if(kiera && kiera.nextSibling){menu.insertBefore(cli,kiera.nextSibling);}else{menu.appendChild(cli);}}}}
+      if(aboutDropdown){var menu=aboutDropdown.querySelector('.dropdown-menu');if(menu){menu.innerHTML='<li><a href="/about.html">About the Practice</a></li><li><a href="/meet-your-counselors.html">Meet Your Counselors</a></li><li><a href="/meet-your-admin-team.html">Meet Your Admin Team</a></li><li><a href="/our-place.html">Our Place</a></li>';}}
       nav.querySelectorAll('a[href*="join-our-team.html"]').forEach(function(link){var item=link.closest('li');if(item)item.remove();else link.remove();});
     });
   }
