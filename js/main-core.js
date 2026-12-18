@@ -62,7 +62,8 @@ function normalizeNavigation(nav) {
         { href: 'about.html', label: 'About the Practice' },
         { href: 'meet-your-counselors.html', label: 'Meet Your Counselors' },
         { href: 'meet-your-admin-team.html', label: 'Meet Your Admin Team' },
-        { href: 'our-place.html', label: 'Our Place' }
+        { href: 'cumming-office.html', label: 'Cumming Office' },
+        { href: 'gainesville-office.html', label: 'Gainesville Office' }
       ];
       aboutMenu.innerHTML = '';
       links.forEach(function(item) { var row = document.createElement('li'); var link = document.createElement('a'); link.href = '/' + item.href; link.textContent = item.label; row.appendChild(link); aboutMenu.appendChild(row); });
