@@ -23,6 +23,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Exclude unpublished clinician drafts
+        run: |
+          rm -rf .clinician-drafts
+          rm -f images/sally-portrait.jpg images/haile-portrait.jpeg
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
