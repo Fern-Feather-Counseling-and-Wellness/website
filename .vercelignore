@@ -1,1 +1,6 @@
 # Ignore nothing - force full redeploy
+
+# Temporarily unpublished clinician materials
+.clinician-drafts/
+images/sally-portrait.jpg
+images/haile-portrait.jpeg
